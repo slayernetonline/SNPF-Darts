@@ -1,0 +1,50 @@
+# Unity generated data
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+MemoryCaptures/
+Recordings/
+
+# Unity build output
+[Bb]uild/
+[Bb]uilds/
+ExportedObj/
+
+# Generated project files
+.vs/
+.idea/
+/*.csproj
+/*.sln
+/*.suo
+/*.user
+/*.userprefs
+/*.pidb
+/*.booproj
+/*.svd
+/*.pdb
+/*.mdb
+/*.opendb
+/*.VC.db
+
+# Unity crash and profiler output
+sysinfo.txt
+mono_crash.*
+*.crash
+*.dmp
+
+# Generated UdonSharp programs; retain Assets/SnpfDarts/Scripts/*.asset companions
+Assets/SerializedUdonPrograms/
+
+# Local package payloads; install through the configured VPM repositories
+Packages/com.vrchat.base/
+Packages/com.vrchat.worlds/
+Packages/befuddledlabs.linuxvrchatsdkpatch-base/
+Packages/befuddledlabs.linuxvrchatsdkpatch-worlds/
+
+# Local-only distribution and references
+Exports/*.unitypackage
+ref/
+Assets/SnpfDarts/Fonts/
+Assets/TextMesh Pro/
