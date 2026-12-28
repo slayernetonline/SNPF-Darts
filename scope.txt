@@ -1,0 +1,40 @@
+this is being built with unity and the VRChat Worlds SDK.
+You are inside of the project.
+
+Goal: Create a functional multiplayer darts prefab to be dragged into other worlds.
+
+Game Modes for now:
+301
+501
+Around the World
+
+I want to support solo play as well as group play.
+being in VRC, ensure that we sync across clients.
+
+Requirements:
+Work for both desktop and VR, prioritise VR support
+The controls for the dart board should be at the foul line. this panel should be able to be moved within unity.
+the players darts will appear on a pedastal at the foul line. this pedastal should be moveable.
+allow customization of darts.
+Customsations should sync across worlds.
+
+Dart Customisation:
+- Colour - COSMETIC ONLY, make it look pretty.
+- Material - Determines weight and travel trajectory.
+- Flight shape and material - adjusts flight path, stability, and speed.
+research these customizations and go from there. I would like this to be an accurate representation.
+
+Aiming:
+Aiming a dart in VR might be challenging.
+The aiming system should work like:
+The user picks up a dart from the pedastal. Holding the dart, point at the dart board, a rectangular section will cover a strip of the board. This will change depending on the dart setup.
+press trigger to set the aiming area. pressning trigger again will remove the aiming area.
+depnding on the speed and velocity of the throw, as well as the dart properties, the dart will then fly towards the board and land in the rectangular area.
+
+if you are unsure about anything, ask. more than happy to assist.
+if you need assets, ask and I will provide.
+
+only use files accessible within this workspace, do not edit files outside. 
+this all needs to be able to be compiled into a prefab for me to import into another world.
+
+during planning mode, update the scope in a new txt file.

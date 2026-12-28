@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>SnpfRuntimeCheck</AssemblyName>
+    <RootNamespace>SnpfCheck</RootNamespace>
+    <DefineConstants>$(DefineConstants);VRC_ENABLE_PLAYER_PERSISTENCE;UDON;UDONSHARP;VRC_SDK_VRCSDK3</DefineConstants>
+    <NoWarn>CS0649;CS0169;CS0414;CS8981</NoWarn>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Stubs/**/*.cs" />
+    <Compile Include="../../../Assets/SnpfDarts/Scripts/**/*.cs" />
+  </ItemGroup>
+</Project>

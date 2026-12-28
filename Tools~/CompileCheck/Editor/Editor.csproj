@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AssemblyName>SnpfEditorCheck</AssemblyName>
+    <RootNamespace>SnpfCheck</RootNamespace>
+    <DefineConstants>$(DefineConstants);VRC_ENABLE_PLAYER_PERSISTENCE;UDON;UDONSHARP;VRC_SDK_VRCSDK3;UNITY_EDITOR</DefineConstants>
+    <NoWarn>CS0649;CS0169;CS0414;CS8981;CS0108;CS0109</NoWarn>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Runtime/Stubs/**/*.cs" />
+    <Compile Include="Stubs/**/*.cs" />
+    <Compile Include="../../../Assets/SnpfDarts/Scripts/**/*.cs" />
+    <Compile Include="../../../Assets/SnpfDarts/Editor/**/*.cs" />
+  </ItemGroup>
+</Project>

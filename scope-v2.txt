@@ -1,0 +1,121 @@
+SNPF DARTS - SCOPE v2 (planning output, supersedes nothing in scope.txt; refines it)
+=====================================================================================
+
+GOAL
+  Drag-and-drop multiplayer darts prefab for VRChat worlds (Unity 2022.3.22f1, VRChat Worlds SDK 3.10.7,
+  UdonSharp). Desktop + VR (VR prioritised), Quest/Android-safe budgets. Everything lives in
+  Assets/SnpfDarts/ and is exported as a .unitypackage.
+
+DELIVERABLES
+  Three prefab variants sharing one code base:
+    SnpfDarts_1v1  (2 player cap, solo play allowed)
+    SnpfDarts_4P   (4 player cap)
+    SnpfDarts_8P   (8 player cap)
+  Variants differ only in player cap and scoreboard/panel size. Assumption - tell me if the boards should also
+  differ physically.
+  Plus a stand-alone spectator stats board prefab (added after the first VR test):
+    SnpfDarts_SpectatorBoard  (no game inside; any number of copies, each follows one game)
+
+GAME MODES
+  301 / 501 : 3 darts per turn, double-out ON and double-in OFF by default (host toggles), bust (below 0, exactly 1
+              with double-out, or 0 without a double) reverts to the score at the start of the turn.
+  Around the World : 1..20 then Bull; any ring of the target number advances one; finish on Bull (outer or inner).
+  Solo and group (join/leave from the panel; first player to join is host). Late joiners see current state.
+
+CONTROLS / PLACEMENT (all movable in the Unity editor, nothing assumes fixed offsets)
+  Control panel (VRC UI Shape canvas) at the foul line  -> child "ControlPanel"
+  Dart pedestal at the foul line                         -> child "Pedestal" (3 dart slots)
+  Scoreboard, OcheLine are independent children too.
+  Prefab space: origin on the floor under the bullseye, +Z points from the throwers to the wall,
+  board face normal = -Z, bull centre y = 1.73 m, oche 2.37 m in front of the board face.
+  Do not scale the prefab root (physics and scoring work in real metres/millimetres).
+
+AIMING (VR first)
+  1. Pick up a dart from the pedestal (grip). Pickup = VRC Pickup v1.1, orientation "Gun" (dart nose = pointer).
+     The prefab is authored with Auto Hold ON (desktop and ClientSim need it); at runtime VR users get Auto Hold
+     OFF (option Vr Hold To Throw) so they hold the grip and simply let go to throw.
+  2. Point at the board: a rectangular strip is shown on the board. Its size comes from the dart setup (reference
+     setup 60 x 140 mm; width unchanged, height raised from 110 mm after the first VR test for more throw variance;
+     SnpfDartBallistics rectHy0 / rectMinHy / rectMaxHy = 70 / 40 / 130 mm half-heights).
+  3. Trigger (desktop: left click) locks the rectangle. Trigger again removes it.
+  4. Throw: swing and let go of the grip (desktop: Drop action). Landing = locked centre + offsets, always strictly
+     inside the rectangle (hybrid model):
+       - sideways aim error  -> left/right offset
+       - throw speed vs ideal -> up/down offset (slow = low)
+       - dart setup adds a drag/mass vertical bias and Gaussian scatter
+       - the sum is soft-clamped into the rectangle
+  5. Desktop: no hand velocity, so a timing POWER METER runs while the aim is locked; the Drop action throws and the
+     meter position sets the vertical offset (sweet spot in the middle). Desktop throws need a locked aim.
+  6. Throws without a lock (VR only) use free-flight physics (gravity + drag) with scatter and may miss.
+  Foul line: thrower's FEET must be behind the OcheLine (toggle, 0.15 m tolerance). A foul returns the dart.
+
+DART CUSTOMISATION (research-based; relationships are real, coefficients are tunable estimates)
+  Colour   - cosmetic only (32 curated swatches; flight/shaft/barrel accents).
+  Barrel   - material sets weight and diameter (tungsten is slimmer at equal weight => less drag area):
+               Brass 8.5 g/cc -> 18 g | Nickel-silver 8.7 -> 20 g | Tungsten 80% 15.4 -> 22 g
+               Tungsten 90% 17.0 -> 24 g | Tungsten 95% 18.0 -> 26 g   (shaft ~1.2 g, flight ~0.4 g, WDF max 50 g)
+  Flight shape (area / stability / drag vs Standard): Standard 1/1/1 | No.6 .90/.94/.93 | Kite .78/.84/.82 |
+               Pear .68/.74/.74 | Slim .56/.62/.62
+  Flight material (stability / drag): Poly 75um .92/.97 (flutters) | Poly 100um 1/1 | Nylon 1.05/1.03 |
+               Rigid moulded 1.08/1.08
+  Physics: quadratic drag k = rho*CdA/(2m). Real dart drag is tiny, so a Drag Exaggeration factor (default 4,
+  1 = physical) keeps flight shape/material noticeable. Low stability amplifies throw errors; large flights add
+  inherent scatter; a flight that does not match the barrel mass is penalised; heavier darts resist deflection.
+  All constants are inspector fields on SnpfDartBallistics / SnpfDartLoadout.
+
+BOARD (WDF, verified)
+  451 mm overall, 340 mm scoring, bull dia 12.7 (50), outer bull dia 31.8 (25), treble 99.4-107.4 mm radius,
+  double 162-170 mm radius, rings 8 mm, sector order clockwise from top 20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,
+  14,9,12,5.
+
+CROSS-WORLD CUSTOMISATION
+  VRChat: "Persistent data cannot be shared between different worlds." So:
+    - loadout is saved per world (PlayerData key SnpfDarts_Loadout) and shown to other players;
+    - a portable DART CODE (7 chars, Crockford base32 + check char) can be typed into the panel in any other world.
+
+NETWORKING
+  SnpfDartsGame is the only manual-sync behaviour. The thrower resolves the throw locally and sends one
+  [NetworkCallable] event to the owner (landing quantised to 0.1 mm + integer score). The owner records the shot at
+  once and runs the rules when the dart lands (shot time + flight time; appliedDarts counts the landed darts), so
+  scores and boards change on impact; it syncs state + per-turn shot log. Every client animates the flight from the
+  synced launch data and server time.
+  Late joiners rebuild stuck darts from the shot log. Needs SDK >= 3.8.1 (NetworkCallable); persistence code is
+  wrapped in #if VRC_ENABLE_PLAYER_PERSISTENCE.
+
+ASSETS
+  None supplied: all meshes/textures/materials are generated by Editor scripts and are swappable references.
+  Quest/Android-safe: materials use VRChat/Mobile/Standard Lite (opaque) and UI/Default (aim strip, power meter),
+  both on VRChat's mobile whitelist; ~25k triangles budget, 2048 px board texture, no realtime lights/particles.
+  UI images carry VRChat's super-sampled UI material (what the SDK's Auto Fix assigns); text uses the TextMesh Pro
+  Mobile Distance Field shader.
+  Fonts supplied by the owner (./ref, copied to Assets/SnpfDarts/Fonts): Eurostar Regular, Black, Regular Extended,
+  Black Extended. Step 2 turns them into static TMP SDF assets (ASCII); roles: Black Extended = player name, score and
+  next player on the spectator board; Regular Extended = captions/section titles; Regular/Black = body text, buttons,
+  scoreboard rows and the dartboard numerals (Black). Non-ASCII glyphs fall back to the TMP default font.
+
+SPECTATOR BOARD (mock-up: ref/spec-scoreboard.png, built at 2x = 996 x 456 canvas px, 1.49 x 0.68 m)
+  Header bar (TURN n left, 301 / 501 / ATW right), big player name, big score, darts-this-turn column (D10, 5, -) with
+  vertical SCORE / THROW captions, footer UP NEXT: <name>. States: lobby (seats, host), playing, finished (winner, WIN).
+  Reads the game state only (game.uiVersion changes every refresh, roundNo is the synced turn counter), no sync of its
+  own. Link: "Game" field, filled automatically with the nearest game on Play / build (PostProcessScene order -100,
+  before U# copies proxy data at order 0) or baked with "Snpf Darts > Link Spectator Boards".
+
+BUILD WORKFLOW (menus appear under "Snpf Darts" in Unity)
+  0. Open the project in Unity 2022.3.22f1; import TMP Essentials if asked (Window > TextMeshPro).
+  1. Snpf Darts > 1. Create U# Program Assets and Compile
+  2. Snpf Darts > 2. Generate Art Assets  -> models, textures, materials and the Eurostar SDF font assets
+  3. Snpf Darts > 3. Build Prefabs        -> Assets/SnpfDarts/Prefabs/SnpfDarts_*.prefab (1v1, 4P, 8P, SpectatorBoard)
+  4. Snpf Darts > 4. Create Test Scene    -> Assets/SnpfDarts/Scenes/SnpfDartsTest.unity (press Play: ClientSim)
+  5. Snpf Darts > 5. Export UnityPackage  -> Exports/SnpfDarts_v1.unitypackage (inside the project folder)
+  Snpf Darts > Link Spectator Boards      -> bakes spectator board -> game links into the open scene(s)
+  Compile checkpoints: after step 1 (U# compile) and after step 3 report any console errors.
+
+OUT OF SCOPE (v1)
+  Teams, other game modes, wire bounce-outs / dart-on-dart deflection, announcer audio, external cross-world
+  server, shaft customisation (fixed medium shaft), VPM packaging, aim rectangle shown to spectators.
+
+DEV NOTE
+  Tools~/ holds dev-only helpers (API dump, compile check against hand-written stubs). Unity ignores folders
+  ending in "~". The stub compile check (Tools~/CompileCheck/Runtime and /Editor, `dotnet build`) passes with 0 errors,
+  but it only proves internal consistency: the real Unity / UdonSharp compile happens when you run menu step 1.
+  The Unity install lives outside this workspace, so its DLLs were deliberately not used.

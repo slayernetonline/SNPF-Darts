@@ -1,0 +1,296 @@
+=== VRC.SDKBase.VRCPlayerApi : Object  [Public, BeforeFieldInit]
+  field boolean isLocal
+  field string displayName
+  field GameObject gameObject
+  boolean get_isMaster()
+  boolean get_isInstanceOwner()
+  boolean get_isModerator()
+  boolean get_isSuper()
+  boolean get_isSuspended()
+  boolean get_isVRCPlus()
+  boolean IsPlayerGrounded()
+  VRCDroneApi GetDrone()
+  static VRCPlayerApi[] GetPlayers()
+  static VRCPlayerApi[] GetPlayers(VRCPlayerApi[] players)
+  static int32 GetPlayerCount()
+  static int32 GetPlayerId(VRCPlayerApi player)
+  int32 get_playerId()
+  static VRCPlayerApi GetPlayerByGameObject(GameObject playerGameObject)
+  static VRCPlayerApi GetPlayerById(int32 playerId)
+  boolean IsValid()
+  boolean IsOwner(GameObject obj)
+  void TakeOwnership(GameObject obj)
+  TrackingData GetTrackingData(TrackingDataType tt)
+  Transform GetBoneTransform(HumanBodyBones tt)
+  Vector3 GetBonePosition(HumanBodyBones tt)
+  Quaternion GetBoneRotation(HumanBodyBones tt)
+  VRC_Pickup GetPickupInHand(PickupHand hand)
+  void SetPickupInHand(VRC_Pickup pickup, PickupHand hand)
+  void PlayHapticEventInHand(PickupHand hand, single duration, single amplitude, single frequency)
+  void TeleportTo(Vector3 teleportPos, Quaternion teleportRot)
+  void TeleportTo(Vector3 teleportPos, Quaternion teleportRot, SpawnOrientation teleportOrientation)
+  void TeleportTo(Vector3 teleportPos, Quaternion teleportRot, SpawnOrientation teleportOrientation, boolean lerpOnRemote)
+  void Respawn()
+  void Respawn(int32 spawnsIndex)
+  void EnablePickups(boolean enable)
+  void SetNamePlateColor(Color col)
+  void RestoreNamePlateColor()
+  void SetNamePlateVisibility(boolean flag)
+  void RestoreNamePlateVisibility()
+  void SetPlayerTag(string tagName, string tagValue)
+  string GetPlayerTag(string tagName)
+  List`1<int32> GetPlayersWithTag(string tagName, string tagValue)
+  void ClearPlayerTags()
+  void SetInvisibleToTagged(boolean invisible, string tagName, string tagValue)
+  void SetInvisibleToUntagged(boolean invisible, string tagName, string tagValue)
+  void SetSilencedToTagged(int32 level, string tagName, string tagValue)
+  void SetSilencedToUntagged(int32 level, string tagName, string tagValue)
+  void SetRunSpeed(single speed)
+  void SetWalkSpeed(single speed)
+  void SetStrafeSpeed(single speed)
+  void SetJumpImpulse(single impulse)
+  single GetGravityStrength()
+  single GetRunSpeed()
+  single GetWalkSpeed()
+  single GetStrafeSpeed()
+  single GetJumpImpulse()
+  boolean IsUserInVR()
+  void SetGravityStrength(single strength)
+  void UseLegacyLocomotion()
+  void UseAttachedStation()
+  void ClearInvisible()
+  void ClearSilence()
+  void AddToList()
+  void RemoveFromList()
+  void CombatSetup()
+  void CombatSetMaxHitpoints(single maxHp)
+  void CombatSetCurrentHitpoints(single hp)
+  single CombatGetCurrentHitpoints()
+  void CombatSetRespawn(boolean respawnOnDeath, single respawnTimer, Transform respawnLocation)
+  void CombatSetDamageGraphic(GameObject prefab)
+  IVRC_Destructible CombatGetDestructible()
+  void SetVoiceGain(single gain)
+  single GetVoiceGain()
+  void SetVoiceDistanceNear(single near)
+  single GetVoiceDistanceNear()
+  void SetVoiceDistanceFar(single far)
+  single GetVoiceDistanceFar()
+  void SetVoiceVolumetricRadius(single radius)
+  single GetVoiceVolumetricRadius()
+  void SetVoiceLowpass(boolean enabled)
+  boolean GetVoiceLowpass()
+  void SetAvatarAudioGain(single gain)
+  void SetAvatarAudioFarRadius(single distance)
+  void SetAvatarAudioNearRadius(single distance)
+  void SetAvatarAudioVolumetricRadius(single radius)
+  void SetAvatarAudioForceSpatial(boolean force)
+  void SetAvatarAudioCustomCurve(boolean allow)
+  static string[] GetAvailableLanguages()
+  static string GetCurrentLanguage()
+  GameObject[] GetPlayerObjects()
+  Component FindComponentInPlayerObjects(Component referenceComponent)
+  void PushAnimations(RuntimeAnimatorController animations)
+  void PopAnimations()
+  void Immobilize(boolean immobile)
+  void SetVelocity(Vector3 velocity)
+  Vector3 GetVelocity()
+  Vector3 GetPosition()
+  Quaternion GetRotation()
+  single GetAvatarEyeHeightAsMeters()
+  single GetAvatarEyeHeightMaximumAsMeters()
+  single GetAvatarEyeHeightMinimumAsMeters()
+  boolean GetManualAvatarScalingAllowed()
+  void SetAvatarEyeHeightByMeters(single scaleMeters)
+  void SetAvatarEyeHeightByMultiplier(single scaleMultiplier)
+  void SetAvatarEyeHeightMaximumByMeters(single scaleMeters)
+  void SetAvatarEyeHeightMinimumByMeters(single scaleMeters)
+  void SetManualAvatarScalingAllowed(boolean enabled)
+  void .ctor()
+  nested SetAnimatorBoolDelegate
+  nested ClaimNetworkControlDelegate
+  nested GetLookRayDelegate
+  nested BoolDelegate
+  nested GetDroneDelegate
+  nested TrackingDataType
+      value__
+      Head
+      LeftHand
+      RightHand
+      Origin
+      AvatarRoot
+  nested TrackingData
+      position
+      rotation
+  nested Action`5
+=== VRC.SDKBase.VRC_Pickup : VRCNetworkBehaviour  [Public, Abstract, BeforeFieldInit]
+  field ForceMode MomentumTransferMethod
+  field boolean DisallowTheft
+  field Transform ExactGun
+  field Transform ExactGrip
+  field boolean allowManipulationWhenEquipped
+  field PickupOrientation orientation
+  field AutoHoldMode AutoHold
+  field string InteractionText
+  field string UseText
+  field VrcBroadcastType useEventBroadcastType
+  field string UseDownEventName
+  field string UseUpEventName
+  field VrcBroadcastType pickupDropEventBroadcastType
+  field string PickupEventName
+  field string DropEventName
+  field single ThrowVelocityBoostMinSpeed
+  field single ThrowVelocityBoostScale
+  field Renderer[] OutlineRenderers
+  field Component currentlyHeldBy
+  field VRCPlayerApi currentLocalPlayer
+  field boolean pickupable
+  field single proximity
+  static boolean IsGlobalAutoHoldPickup(AutoHoldMode autoHold, PickupOrientation orientation)
+  boolean IsGlobalAutoHoldPickup()
+  VRCPlayerApi get_currentPlayer()
+  PickupHand get_currentHand()
+  void Reset()
+  void Drop()
+  void Drop(VRCPlayerApi instigator)
+  void GenerateHapticEvent(single duration, single amplitude, single frequency)
+  void PlayHaptics()
+  IEnumerable`1<VrcEvent> ProvideEvents()
+  void .ctor()
+  nested PickupOrientation
+      value__
+      Any
+      Grip
+      Gun
+  nested AutoHoldMode
+      value__
+      AutoDetect
+      Sometimes
+      No
+      Yes
+  nested PickupHand
+      value__
+      None
+      Left
+      Right
+  nested AwakeDelegate
+  nested ForceDropDelegate
+  nested OnDestroyedDelegate
+  nested HapticEventDelegate
+=== VRC.SDKBase.VRC_SceneDescriptor : MonoBehaviour  [Public, Abstract, BeforeFieldInit]
+  field Transform[] spawns
+  field single spawnRadius
+  field SpawnOrder spawnOrder
+  field SpawnOrientation spawnOrientation
+  field GameObject ReferenceCamera
+  field single RespawnHeightY
+  field RespawnHeightBehaviour ObjectBehaviourAtRespawnHeight
+  field boolean ForbidUserPortals
+  field int32 interactThruLayers
+  field boolean autoSpatializeAudioSources
+  field Vector3 gravity
+  field boolean[] layerCollisionArr
+  field int32 capacity
+  field boolean contentSex
+  field boolean contentViolence
+  field boolean contentGore
+  field boolean contentOther
+  field boolean releasePublic
+  field string unityVersion
+  field List`1<string> udonProducts
+  field string Name
+  field boolean NSFW
+  field Vector3 SpawnPosition
+  field Transform SpawnLocation
+  field single DrawDistance
+  field boolean useAssignedLayers
+  field List`1<GameObject> DynamicPrefabs
+  field List`1<Material> DynamicMaterials
+  field Texture2D[] LightMapsNear
+  field Texture2D[] LightMapsFar
+  field LightmapsMode LightMode
+  field Color RenderAmbientEquatorColor
+  field Color RenderAmbientGroundColor
+  field single RenderAmbientIntensity
+  field Color RenderAmbientLight
+  field AmbientMode RenderAmbientMode
+  field SphericalHarmonicsL2 RenderAmbientProbe
+  field Color RenderAmbientSkyColor
+  field boolean RenderFog
+  field Color RenderFogColor
+  field FogMode RenderFogMode
+  field single RenderFogDensity
+  field single RenderFogLinearStart
+  field single RenderFogLinearEnd
+  field single RenderHaloStrength
+  field single RenderFlareFadeSpeed
+  field single RenderFlareStrength
+  field Cubemap RenderCustomReflection
+  field DefaultReflectionMode RenderDefaultReflectionMode
+  field int32 RenderDefaultReflectionResolution
+  field int32 RenderReflectionBounces
+  field single RenderReflectionIntensity
+  field Material RenderSkybox
+  field object apiWorld
+  field Vector3 portraitCameraPositionOffset
+  field Quaternion portraitCameraRotationOffset
+  List`1<Transform> GetValidatedSpawnList()
+  static GameObject GetPrefab(string name)
+  static Material GetMaterial(string name)
+  void GetNetworkIDObjects(List`1<INetworkID> netIds)
+  GameObject FindNetworkIDGameObject(string path, boolean includeInactive)
+  string GetNetworkIDGameObjectPath(GameObject obj, HashSet`1<string> malformedNames)
+  void Awake()
+  void PositionPortraitCamera(Transform cam)
+  void .ctor()
+  nested SpawnOrder
+      value__
+      First
+      Sequential
+      Random
+      Demo
+  nested SpawnOrientation
+      value__
+      Default
+      AlignPlayerWithSpawnPoint
+      AlignRoomWithSpawnPoint
+  nested RespawnHeightBehaviour
+      value__
+      Respawn
+      Destroy
+  nested IntializationDelegate
+  nested <>c
+      <>9
+      <>9__69_0
+=== VRC.SDKBase.VRC_UiShape : MonoBehaviour  [Public, Abstract, BeforeFieldInit]
+  field boolean AllowFocusView
+  void .ctor()
+  nested GetEventCameraDelegate
+=== VRC.SDKBase.Network.VRCNetworkBehaviour : MonoBehaviour  [Public, Abstract, BeforeFieldInit]
+  void .ctor()
+####### SDK3
+=== VRC.SDK3.Persistence.PlayerData : Object  [Public, Abstract, Sealed, BeforeFieldInit]
+  static boolean TryGetInt(VRCPlayerApi player, string key, out int32 value)
+  static boolean TryGetUInt(VRCPlayerApi player, string key, out uint32 value)
+  nested State
+      value__
+      Unchanged
+      Added
+      Removed
+      Changed
+      Restored
+  nested Info
+      State
+      Key
+=== VRC.SDK3.Components.VRCEnablePersistence : MonoBehaviour  [Public, BeforeFieldInit]
+=== VRC.SDK3.Components.VRCPlayerObject : VRCNetworkBehaviour  [Public, BeforeFieldInit]
+=== VRC.SDK3.Components.VRCObjectSync : VRCNetworkBehaviour  [Public, BeforeFieldInit]
+  nested AwakeDelegate
+=== VRC.SDK3.Components.VRCPickup : VRC_Pickup  [Public, BeforeFieldInit]
+  nested Version
+      value__
+      Version_1_0
+      Version_1_1
+=== VRC.SDK3.Components.VRCSceneDescriptor : VRC_SceneDescriptor  [Public, BeforeFieldInit]
+  nested <>c
+      <>9
+      <>9__2_0
